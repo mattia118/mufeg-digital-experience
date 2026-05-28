@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,11 +12,15 @@
 
 <style>
 
+/* COLORI */
+
 :root{
     --oro:#e3b448;
-    --terra:#2d1b12;
+    --terra:#1b120d;
     --chiaro:#fdf8f0;
 }
+
+/* RESET */
 
 *{
     margin:0;
@@ -28,268 +33,239 @@ html{
 }
 
 body{
-    background:var(--chiaro);
-    color:var(--terra);
+    overflow:hidden;
+    background:black;
     font-family:'Poppins', sans-serif;
-    overflow-x:hidden;
+}
+
+/* INTRO INIZIALE */
+
+.intro{
+    position:fixed;
+    inset:0;
+
+    background:black;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:5000;
+
+    animation:introFade 4s forwards;
+}
+
+.intro h1{
+    color:white;
+
+    font-size:7rem;
+
+    font-family:'Cinzel', serif;
+
+    letter-spacing:15px;
+
+    opacity:0;
+
+    animation:textAppear 2s forwards;
 }
 
 /* HERO */
 
 .hero{
     height:100vh;
+
     background-image:url('sfondo-mufeg.png');
+
     background-size:cover;
     background-position:center;
-    background-attachment:fixed;
 
     display:flex;
     justify-content:center;
     align-items:center;
+
     position:relative;
+
+    opacity:0;
+
+    animation:showHero 2s forwards;
+
+    animation-delay:3s;
 }
 
 .hero::before{
     content:"";
+
     position:absolute;
     inset:0;
+
     background:rgba(0,0,0,0.45);
 }
 
-.hero-content{
-    position:relative;
-    text-align:center;
+/* MENU LATERALE */
+
+.side-menu{
+    position:fixed;
+
+    top:50%;
+    left:-320px;
+
+    transform:translateY(-50%);
+
+    width:280px;
+
+    padding:40px 30px;
+
+    background:rgba(20,15,10,0.93);
+
+    backdrop-filter:blur(10px);
+
+    border-top-right-radius:25px;
+    border-bottom-right-radius:25px;
+
+    box-shadow:0 10px 40px rgba(0,0,0,0.5);
+
+    z-index:3000;
+
+    transition:1.2s ease;
+}
+
+.side-menu.open{
+    left:0;
+}
+
+.side-menu ul{
+    list-style:none;
+}
+
+.side-menu li{
+    margin:30px 0;
+}
+
+.side-menu a{
     color:white;
-    z-index:2;
 
-    animation:fadeIn 2s ease;
+    text-decoration:none;
+
+    font-size:1.3rem;
+
+    transition:0.3s;
 }
 
-.hero h1{
-    font-family:'Cinzel', serif;
-    font-size:6rem;
-    letter-spacing:8px;
-    text-shadow:0 5px 20px rgba(0,0,0,0.5);
-}
-
-.hero p{
-    font-size:1.5rem;
-    margin-top:20px;
-    opacity:0.9;
-}
-
-/* SEZIONI */
-
-.section{
-    padding:120px 10%;
-}
-
-.content{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:60px;
-    margin-bottom:120px;
-
-    opacity:0;
-    transform:translateY(100px);
-    transition:all 1s ease;
-}
-
-.content.show{
-    opacity:1;
-    transform:translateY(0);
-}
-
-.content.reverse{
-    flex-direction:row-reverse;
-}
-
-.text{
-    flex:1;
-}
-
-.text h2{
-    font-size:3rem;
-    margin-bottom:20px;
+.side-menu a:hover{
     color:var(--oro);
 
-    transition:transform 0.3s ease;
+    padding-left:10px;
 }
 
-.text h2:hover{
-    transform:scale(1.08);
+/* ANIMAZIONI */
+
+@keyframes textAppear{
+
+    0%{
+        opacity:0;
+        transform:scale(0.7);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
+
 }
 
-.text p{
-    font-size:1.15rem;
-    line-height:1.9;
+@keyframes introFade{
+
+    0%{
+        opacity:1;
+    }
+
+    80%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+        visibility:hidden;
+    }
+
 }
 
-/* IMMAGINI INTERATTIVE */
+@keyframes showHero{
 
-.image{
-    flex:1;
-    perspective:1000px;
-}
-
-.image img{
-    width:100%;
-    border-radius:20px;
-
-    transform:scale(0.8) rotateY(15deg);
-    transition:all 1s ease;
-
-    box-shadow:
-        0 20px 40px rgba(0,0,0,0.3);
-}
-
-.content.show .image img{
-    transform:scale(1) rotateY(0deg);
-}
-
-/* DIVIDER */
-
-.divider{
-    text-align:center;
-    font-size:3rem;
-    color:var(--oro);
-    margin-bottom:80px;
-}
-
-/* FOOTER */
-
-footer{
-    background:var(--terra);
-    color:white;
-    text-align:center;
-    padding:60px 20px;
-}
-
-/* ANIMAZIONE */
-
-@keyframes fadeIn{
     from{
         opacity:0;
-        transform:translateY(40px);
+        transform:scale(1.1);
     }
 
     to{
         opacity:1;
-        transform:translateY(0);
+        transform:scale(1);
     }
+
 }
 
 /* RESPONSIVE */
 
 @media(max-width:900px){
 
-    .content,
-    .content.reverse{
-        flex-direction:column;
+    .intro h1{
+        font-size:3.5rem;
     }
 
-    .hero h1{
-        font-size:3rem;
-    }
-
-    .text h2{
-        font-size:2.2rem;
-    }
 }
 
 </style>
+
 </head>
 
 <body>
 
-<!-- HERO -->
+<!-- INTRO -->
 
-<section class="hero">
+<div class="intro">
 
-    <div class="hero-content">
-        <h1>MUFEG</h1>
-        <p>Museo della Festa del Grano</p>
-    </div>
+    <h1>MUFEG</h1>
 
-</section>
+</div>
 
-<!-- CONTENUTO -->
+<!-- MENU -->
 
-<section class="section">
+<div id="sideMenu" class="side-menu">
 
-    <div class="content">
+    <ul>
 
-        <div class="text">
-            <h2>Chi Siamo</h2>
+        <li><a href="#">Chi siamo</a></li>
 
-            <p>
-                Il MUFEG custodisce l'anima della Festa del Grano di Jelsi.
-                Un luogo dove tradizione, arte e memoria si intrecciano
-                attraverso le Traglie e il lavoro artigianale della paglia.
-            </p>
-        </div>
+        <li><a href="#">Come nasce la festa?</a></li>
 
-        <div class="image">
-            <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=1000">
-        </div>
+        <li><a href="#">Prenotazioni</a></li>
 
-    </div>
+        <li><a href="#">Museo Virtuale</a></li>
 
-    <div class="divider">🌾</div>
+    </ul>
 
-    <div class="content reverse">
+</div>
 
-        <div class="text">
-            <h2>Cosa Facciamo</h2>
+<!-- SOLO SFONDO -->
 
-            <p>
-                Organizziamo mostre, laboratori e percorsi immersivi per
-                preservare la memoria della tradizione del grano e portarla
-                nel futuro attraverso esperienze digitali moderne.
-            </p>
-        </div>
+<section class="hero"></section>
 
-        <div class="image">
-            <img src="https://images.unsplash.com/photo-1474130044500-112f41655f01?q=80&w=1000">
-        </div>
-
-    </div>
-
-</section>
-
-<footer>
-
-    <h3>MUFEG Jelsi</h3>
-
-    <p>
-        Museo della Festa del Grano<br>
-        © 2026
-    </p>
-
-</footer>
+<!-- SCRIPT -->
 
 <script>
 
-/* ANIMAZIONE SCROLL */
+/* MENU CHE ESCE DOPO */
 
-const sections = document.querySelectorAll('.content');
+setTimeout(() => {
 
-window.addEventListener('scroll', () => {
+    document
+        .getElementById('sideMenu')
+        .classList.add('open');
 
-    sections.forEach(section => {
-
-        const top = section.getBoundingClientRect().top;
-
-        if(top < window.innerHeight - 100){
-            section.classList.add('show');
-        }
-
-    });
-
-});
+}, 5000);
 
 </script>
 
 </body>
+
 </html>
