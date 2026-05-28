@@ -11,21 +11,78 @@
 
 body{
     margin:0;
-    font-family:Arial;
+    overflow:hidden;
     background:black;
+    font-family:Arial;
+}
+
+/* INTRO */
+.intro{
+    position:fixed;
+    inset:0;
+    background:black;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+
+    animation:fadeOut 2.2s forwards;
+}
+
+.intro h1{
     color:white;
+    font-size:6rem;
+    font-family:Georgia;
+    animation:zoom 1s ease;
+}
+
+@keyframes zoom{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+@keyframes fadeOut{
+    0%{opacity:1;}
+    70%{opacity:1;}
+    100%{opacity:0; visibility:hidden;}
+}
+
+/* SFONDO */
+.hero{
+    height:100vh;
+    background:url('images/sfondo-mufeg.png') center/cover no-repeat;
+    opacity:0;
+    animation:show 2s forwards;
+    animation-delay:2s;
+}
+
+@keyframes show{
+    to{opacity:1;}
 }
 
 /* MENU SINISTRA */
 .menu{
     position:fixed;
-    left:0;
-    top:0;
-    width:220px;
-    height:100vh;
+    top:50%;
+    left:-300px;
+    transform:translateY(-50%);
 
-    background:rgba(0,0,0,0.9);
-    padding:40px 20px;
+    width:250px;
+    padding:30px;
+
+    background:rgba(0,0,0,0.85);
+
+    border-radius:0 20px 20px 0;
+
+    transition:1s;
+
+    z-index:9998;
+}
+
+.menu.open{
+    left:0;
 }
 
 .menu a{
@@ -33,37 +90,11 @@ body{
     color:white;
     text-decoration:none;
     margin:20px 0;
-    cursor:pointer;
+    font-size:1.2rem;
 }
 
 .menu a:hover{
     color:gold;
-}
-
-/* AREA CONTENUTO */
-.content{
-    margin-left:240px;
-    padding:40px;
-}
-
-/* IMMAGINI */
-.gallery img{
-    width:300px;
-    margin:10px;
-    border-radius:10px;
-    transition:0.5s;
-}
-
-.gallery img:hover{
-    transform:scale(1.05);
-}
-
-.section{
-    display:none;
-}
-
-.section.active{
-    display:block;
 }
 
 </style>
@@ -72,68 +103,30 @@ body{
 
 <body>
 
+<!-- INTRO -->
+<div class="intro">
+    <h1>MUFEG</h1>
+</div>
+
 <!-- MENU -->
-<div class="menu">
+<div id="menu" class="menu">
 
-    <a onclick="showSection('chi')">Chi siamo</a>
-    <a onclick="showSection('festa')">Come nasce la festa</a>
-    <a onclick="showSection('prenotazioni')">Prenotazioni</a>
-    <a onclick="showSection('museo')">Museo Virtuale</a>
-
-</div>
-
-<!-- CONTENUTO -->
-<div class="content">
-
-    <!-- CHI SIAMO -->
-    <div id="chi" class="section active">
-        <h1>Chi Siamo</h1>
-        <div class="gallery">
-            <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2">
-            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
-        </div>
-    </div>
-
-    <!-- FESTA -->
-    <div id="festa" class="section">
-        <h1>Come nasce la festa</h1>
-        <div class="gallery">
-            <img src="https://images.unsplash.com/photo-1474130044500-112f41655f01">
-            <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21">
-        </div>
-    </div>
-
-    <!-- PRENOTAZIONI -->
-    <div id="prenotazioni" class="section">
-        <h1>Prenotazioni</h1>
-        <div class="gallery">
-            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
-        </div>
-    </div>
-
-    <!-- MUSEO -->
-    <div id="museo" class="section">
-        <h1>Museo Virtuale</h1>
-        <div class="gallery">
-            <img src="https://images.unsplash.com/photo-1526481280695-3c687fd5432c">
-            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
-        </div>
-    </div>
+    <a href="chi-siamo.html">Chi siamo</a>
+    <a href="festa.html">Come nasce la festa</a>
+    <a href="prenotazioni.html">Prenotazioni</a>
+    <a href="museo.html">Museo Virtuale</a>
 
 </div>
+
+<!-- SFONDO -->
+<div class="hero"></div>
 
 <script>
 
-function showSection(id){
-
-    // nasconde tutto
-    let sections = document.querySelectorAll('.section');
-    sections.forEach(s => s.classList.remove('active'));
-
-    // mostra solo quello cliccato
-    document.getElementById(id).classList.add('active');
-
-}
+/* MENU DOPO INTRO */
+setTimeout(() => {
+    document.getElementById("menu").classList.add("open");
+}, 2500);
 
 </script>
 
