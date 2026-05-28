@@ -1,125 +1,295 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MUFEG - Museo della Festa del Grano</title>
-    <style>
-        /* TAVOLO DEI COLORI A TEMA GRANO */
-        :root {
-            --oro-grano: #e3b448;
-            --paglia: #f4ece0;
-            --terra: #3e2723;
-            --crema-chiaro: #fffdfa;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body, html { 
-            margin: 0; padding: 0; 
-            font-family: 'Georgia', serif; 
-            background-color: var(--crema-chiaro); 
-            color: var(--terra); 
-            scroll-behavior: smooth;
-            line-height: 1.6;
-        }
+<title>MUFEG - Museo della Festa del Grano</title>
 
-        /* 1. PAGINA INIZIALE (HERO) */
-        .hero {
-            height: 100vh;
-            background-color: var(--paglia); /* Colore di backup */
-            background-image: url('sfondo-mufeg.png'); /* ESTENSIONE CORRETTA */
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
-        /* 2. SEZIONE CHI SIAMO / COSA FACCIAMO */
-        .about-section {
-            padding: 100px 20px;
-            max-width: 1100px;
-            margin: auto;
-        }
+<style>
 
-        .content-block {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 80px;
-        }
+:root{
+    --oro:#e3b448;
+    --terra:#2d1b12;
+    --chiaro:#fdf8f0;
+}
 
-        .content-block:nth-child(even) { flex-direction: row-reverse; }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-        .text-box { flex: 1; min-width: 300px; padding: 20px; }
-        .text-box h2 { 
-            font-size: 2.5rem; 
-            color: var(--oro-grano); 
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--oro-grano);
-            display: inline-block;
-        }
-        .text-box p { font-size: 1.1rem; text-align: justify; }
+html{
+    scroll-behavior:smooth;
+}
 
-        .image-box { flex: 1; min-width: 300px; padding: 20px; text-align: center; }
+body{
+    background:var(--chiaro);
+    color:var(--terra);
+    font-family:'Poppins', sans-serif;
+    overflow-x:hidden;
+}
 
-        .image-box img {
-            width: 100%;
-            height: 400px;
-            object-fit: cover;
-            border-radius: 10px;
-            box-shadow: 15px 15px 0px var(--oro-grano);
-        }
+/* HERO */
 
-        .divider { text-align: center; margin: 40px 0; font-size: 2rem; color: var(--oro-grano); }
+.hero{
+    height:100vh;
+    background-image:url('sfondo-mufeg.png');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
 
-        footer {
-            background: var(--terra);
-            color: var(--paglia);
-            text-align: center;
-            padding: 40px;
-            margin-top: 50px;
-        }
-    </style>
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+}
+
+.hero-content{
+    position:relative;
+    text-align:center;
+    color:white;
+    z-index:2;
+
+    animation:fadeIn 2s ease;
+}
+
+.hero h1{
+    font-family:'Cinzel', serif;
+    font-size:6rem;
+    letter-spacing:8px;
+    text-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+.hero p{
+    font-size:1.5rem;
+    margin-top:20px;
+    opacity:0.9;
+}
+
+/* SEZIONI */
+
+.section{
+    padding:120px 10%;
+}
+
+.content{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+    margin-bottom:120px;
+
+    opacity:0;
+    transform:translateY(100px);
+    transition:all 1s ease;
+}
+
+.content.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.content.reverse{
+    flex-direction:row-reverse;
+}
+
+.text{
+    flex:1;
+}
+
+.text h2{
+    font-size:3rem;
+    margin-bottom:20px;
+    color:var(--oro);
+
+    transition:transform 0.3s ease;
+}
+
+.text h2:hover{
+    transform:scale(1.08);
+}
+
+.text p{
+    font-size:1.15rem;
+    line-height:1.9;
+}
+
+/* IMMAGINI INTERATTIVE */
+
+.image{
+    flex:1;
+    perspective:1000px;
+}
+
+.image img{
+    width:100%;
+    border-radius:20px;
+
+    transform:scale(0.8) rotateY(15deg);
+    transition:all 1s ease;
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.3);
+}
+
+.content.show .image img{
+    transform:scale(1) rotateY(0deg);
+}
+
+/* DIVIDER */
+
+.divider{
+    text-align:center;
+    font-size:3rem;
+    color:var(--oro);
+    margin-bottom:80px;
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--terra);
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+/* ANIMAZIONE */
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .content,
+    .content.reverse{
+        flex-direction:column;
+    }
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .text h2{
+        font-size:2.2rem;
+    }
+}
+
+</style>
 </head>
+
 <body>
 
-    <section class="hero"></section>
+<!-- HERO -->
 
-    <section class="about-section">
-        
-        <div class="content-block">
-            <div class="text-box">
-                <h2>Chi Siamo</h2>
-                <p>
-                    Il <strong>MUFEG</strong> è il cuore pulsante di Jelsi. Nato per custodire l'eredità della Festa del Grano, siamo una comunità che tramanda da generazioni l'arte millenaria dell'intreccio della paglia. Qui, la storia del terremoto del 1805 si trasforma in un inno alla vita e alla gratitudine di un intero popolo.
-                </p>
-            </div>
-            <div class="image-box">
-                <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=1000" alt="Tradizione Jelsi">
-            </div>
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>MUFEG</h1>
+        <p>Museo della Festa del Grano</p>
+    </div>
+
+</section>
+
+<!-- CONTENUTO -->
+
+<section class="section">
+
+    <div class="content">
+
+        <div class="text">
+            <h2>Chi Siamo</h2>
+
+            <p>
+                Il MUFEG custodisce l'anima della Festa del Grano di Jelsi.
+                Un luogo dove tradizione, arte e memoria si intrecciano
+                attraverso le Traglie e il lavoro artigianale della paglia.
+            </p>
         </div>
 
-        <div class="divider">🌾🌾🌾</div>
-
-        <div class="content-block">
-            <div class="text-box">
-                <h2>Cosa Facciamo</h2>
-                <p>
-                    Preserviamo le <strong>Traglie</strong>, opere d'arte effimere fatte di spighe intrecciate. Organizziamo laboratori, percorsi didattici e utilizziamo le tecnologie digitali per far sì che queste sculture dorate non svaniscano mai. Portiamo nel futuro un rito che unisce sacro e profano.
-                </p>
-            </div>
-            <div class="image-box">
-                <img src="https://images.unsplash.com/photo-1474130044500-112f41655f01?q=80&w=1000" alt="Arte del Grano">
-            </div>
+        <div class="image">
+            <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?q=80&w=1000">
         </div>
 
-    </section>
+    </div>
 
-    <footer>
-        <p><strong>MUFEG Jelsi</strong><br>Museo di Comunità della Festa del Grano<br>© 2026 - Digital Preservation Project</p>
-    </footer>
+    <div class="divider">🌾</div>
+
+    <div class="content reverse">
+
+        <div class="text">
+            <h2>Cosa Facciamo</h2>
+
+            <p>
+                Organizziamo mostre, laboratori e percorsi immersivi per
+                preservare la memoria della tradizione del grano e portarla
+                nel futuro attraverso esperienze digitali moderne.
+            </p>
+        </div>
+
+        <div class="image">
+            <img src="https://images.unsplash.com/photo-1474130044500-112f41655f01?q=80&w=1000">
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h3>MUFEG Jelsi</h3>
+
+    <p>
+        Museo della Festa del Grano<br>
+        © 2026
+    </p>
+
+</footer>
+
+<script>
+
+/* ANIMAZIONE SCROLL */
+
+const sections = document.querySelectorAll('.content');
+
+window.addEventListener('scroll', () => {
+
+    sections.forEach(section => {
+
+        const top = section.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+            section.classList.add('show');
+        }
+
+    });
+
+});
+
+</script>
 
 </body>
 </html>
