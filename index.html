@@ -5,213 +5,65 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>MUFEG - Museo della Festa del Grano</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<title>MUFEG</title>
 
 <style>
 
-/* COLORI */
-
-:root{
-    --oro:#e3b448;
-    --terra:#1b120d;
-    --chiaro:#fdf8f0;
-}
-
-/* RESET */
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
 body{
-    overflow:hidden;
+    margin:0;
+    font-family:Arial;
     background:black;
-    font-family:'Poppins', sans-serif;
-}
-
-/* INTRO INIZIALE */
-
-.intro{
-    position:fixed;
-    inset:0;
-
-    background:black;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    z-index:5000;
-
-    animation:introFade 4s forwards;
-}
-
-.intro h1{
     color:white;
-
-    font-size:7rem;
-
-    font-family:'Cinzel', serif;
-
-    letter-spacing:15px;
-
-    opacity:0;
-
-    animation:textAppear 2s forwards;
 }
 
-/* HERO */
-
-.hero{
+/* MENU SINISTRA */
+.menu{
+    position:fixed;
+    left:0;
+    top:0;
+    width:220px;
     height:100vh;
 
-    background-image:url('sfondo-mufeg.png');
-
-    background-size:cover;
-    background-position:center;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    position:relative;
-
-    opacity:0;
-
-    animation:showHero 2s forwards;
-
-    animation-delay:3s;
+    background:rgba(0,0,0,0.9);
+    padding:40px 20px;
 }
 
-.hero::before{
-    content:"";
-
-    position:absolute;
-    inset:0;
-
-    background:rgba(0,0,0,0.45);
-}
-
-/* MENU LATERALE */
-
-.side-menu{
-    position:fixed;
-
-    top:50%;
-    left:-320px;
-
-    transform:translateY(-50%);
-
-    width:280px;
-
-    padding:40px 30px;
-
-    background:rgba(20,15,10,0.93);
-
-    backdrop-filter:blur(10px);
-
-    border-top-right-radius:25px;
-    border-bottom-right-radius:25px;
-
-    box-shadow:0 10px 40px rgba(0,0,0,0.5);
-
-    z-index:3000;
-
-    transition:1.2s ease;
-}
-
-.side-menu.open{
-    left:0;
-}
-
-.side-menu ul{
-    list-style:none;
-}
-
-.side-menu li{
-    margin:30px 0;
-}
-
-.side-menu a{
+.menu a{
+    display:block;
     color:white;
-
     text-decoration:none;
-
-    font-size:1.3rem;
-
-    transition:0.3s;
+    margin:20px 0;
+    cursor:pointer;
 }
 
-.side-menu a:hover{
-    color:var(--oro);
-
-    padding-left:10px;
+.menu a:hover{
+    color:gold;
 }
 
-/* ANIMAZIONI */
-
-@keyframes textAppear{
-
-    0%{
-        opacity:0;
-        transform:scale(0.7);
-    }
-
-    100%{
-        opacity:1;
-        transform:scale(1);
-    }
-
+/* AREA CONTENUTO */
+.content{
+    margin-left:240px;
+    padding:40px;
 }
 
-@keyframes introFade{
-
-    0%{
-        opacity:1;
-    }
-
-    80%{
-        opacity:1;
-    }
-
-    100%{
-        opacity:0;
-        visibility:hidden;
-    }
-
+/* IMMAGINI */
+.gallery img{
+    width:300px;
+    margin:10px;
+    border-radius:10px;
+    transition:0.5s;
 }
 
-@keyframes showHero{
-
-    from{
-        opacity:0;
-        transform:scale(1.1);
-    }
-
-    to{
-        opacity:1;
-        transform:scale(1);
-    }
-
+.gallery img:hover{
+    transform:scale(1.05);
 }
 
-/* RESPONSIVE */
+.section{
+    display:none;
+}
 
-@media(max-width:900px){
-
-    .intro h1{
-        font-size:3.5rem;
-    }
-
+.section.active{
+    display:block;
 }
 
 </style>
@@ -220,52 +72,70 @@ body{
 
 <body>
 
-<!-- INTRO -->
-
-<div class="intro">
-
-    <h1>MUFEG</h1>
-
-</div>
-
 <!-- MENU -->
+<div class="menu">
 
-<div id="sideMenu" class="side-menu">
-
-    <ul>
-
-        <li><a href="#">Chi siamo</a></li>
-
-        <li><a href="#">Come nasce la festa?</a></li>
-
-        <li><a href="#">Prenotazioni</a></li>
-
-        <li><a href="#">Museo Virtuale</a></li>
-
-    </ul>
+    <a onclick="showSection('chi')">Chi siamo</a>
+    <a onclick="showSection('festa')">Come nasce la festa</a>
+    <a onclick="showSection('prenotazioni')">Prenotazioni</a>
+    <a onclick="showSection('museo')">Museo Virtuale</a>
 
 </div>
 
-<!-- SOLO SFONDO -->
+<!-- CONTENUTO -->
+<div class="content">
 
-<section class="hero"></section>
+    <!-- CHI SIAMO -->
+    <div id="chi" class="section active">
+        <h1>Chi Siamo</h1>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470">
+        </div>
+    </div>
 
-<!-- SCRIPT -->
+    <!-- FESTA -->
+    <div id="festa" class="section">
+        <h1>Come nasce la festa</h1>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1474130044500-112f41655f01">
+            <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21">
+        </div>
+    </div>
+
+    <!-- PRENOTAZIONI -->
+    <div id="prenotazioni" class="section">
+        <h1>Prenotazioni</h1>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+        </div>
+    </div>
+
+    <!-- MUSEO -->
+    <div id="museo" class="section">
+        <h1>Museo Virtuale</h1>
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1526481280695-3c687fd5432c">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+        </div>
+    </div>
+
+</div>
 
 <script>
 
-/* MENU CHE ESCE DOPO */
+function showSection(id){
 
-setTimeout(() => {
+    // nasconde tutto
+    let sections = document.querySelectorAll('.section');
+    sections.forEach(s => s.classList.remove('active'));
 
-    document
-        .getElementById('sideMenu')
-        .classList.add('open');
+    // mostra solo quello cliccato
+    document.getElementById(id).classList.add('active');
 
-}, 5000);
+}
 
 </script>
 
 </body>
-
 </html>
