@@ -9,14 +9,15 @@
 
 <style>
 
+/* BASE */
 body{
     margin:0;
     overflow:hidden;
-    background:black;
     font-family:Arial;
+    background:black;
 }
 
-/* INTRO */
+/* INTRO MUFEG */
 .intro{
     position:fixed;
     inset:0;
@@ -28,22 +29,23 @@ body{
 
     z-index:9999;
 
-    animation:fadeOut 2.2s forwards;
+    animation:introFade 2s forwards;
 }
 
 .intro h1{
     color:white;
     font-size:6rem;
     font-family:Georgia;
-    animation:zoom 1s ease;
+
+    animation:zoom 0.8s ease;
 }
 
 @keyframes zoom{
-    from{transform:scale(0.7); opacity:0;}
-    to{transform:scale(1); opacity:1;}
+    from{opacity:0; transform:scale(0.7);}
+    to{opacity:1; transform:scale(1);}
 }
 
-@keyframes fadeOut{
+@keyframes introFade{
     0%{opacity:1;}
     70%{opacity:1;}
     100%{opacity:0; visibility:hidden;}
@@ -52,14 +54,13 @@ body{
 /* SFONDO */
 .hero{
     height:100vh;
-    background:url('images/sfondo-mufeg.png') center/cover no-repeat;
-    opacity:0;
-    animation:show 2s forwards;
-    animation-delay:2s;
-}
 
-@keyframes show{
-    to{opacity:1;}
+    background:url('sfondo-mufeg.png') center/cover no-repeat;
+
+    opacity:0;
+
+    transition:1.5s;
+
 }
 
 /* MENU SINISTRA */
@@ -67,6 +68,7 @@ body{
     position:fixed;
     top:50%;
     left:-300px;
+
     transform:translateY(-50%);
 
     width:250px;
@@ -123,12 +125,18 @@ body{
 
 <script>
 
-/* MENU DOPO INTRO */
 setTimeout(() => {
+
+    // mostra sfondo
+    document.querySelector(".hero").style.opacity = "1";
+
+    // mostra menu
     document.getElementById("menu").classList.add("open");
-}, 2500);
+
+}, 2200);
 
 </script>
 
 </body>
+
 </html>
